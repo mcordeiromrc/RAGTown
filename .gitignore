@@ -9,3 +9,6 @@ wheels/
 # Virtual environments
 .venv
 data/
+
+# Graphify (artefatos gerados)
+graphify-out/
