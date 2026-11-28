@@ -2,7 +2,7 @@
 # e o Field (que permite definir regras e valores padrão para os campos)
 from pydantic import BaseModel, Field
 # Importa a biblioteca datetime para que o sistema saiba registrar datas e horas reais
-from datetime import datetime
+from datetime import datetime, timezone
 # Importa o Literal. Ele serve para criar uma "lista fechada" de opções permitidas
 from typing import Literal
 import uuid
@@ -35,8 +35,8 @@ class DocumentMetadata(BaseModel):
 
     # CAMPO 6: O status do documento no pipeline.
     # Ele começa como "PENDING" (Pendente) e só pode mudar para os outros valores da lista.
-    status: Literal["PENDING", "PROCESSSSING", "COMPLETED", "FAILED"] = "PENDING"
+    status: Literal["PENDING", "PROCESSING", "COMPLETED", "FAILED"] = "PENDING"
 
     # CAMPO 7: Data e hora de entrada.
-    # O "datetime.utcnow" pega o horário atual do sistema no fuso UTC (padrão global).
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    # O "datetime.now(timezone.utc)" pega o horário atual do sistema no fuso UTC (padrão global).
+    created_at: datetime = Field(default_factory=datetime.now(timezone.utc))
